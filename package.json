@@ -1,0 +1,14 @@
+{
+  "name": "@itsnotailabs/senda-launchpad",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": "./src/launch.mjs",
+  "engines": { "node": ">=22" },
+  "scripts": { "test": "node --test" },
+  "dependencies": {
+    "@solana/web3.js": "1.99.0",
+    "@solana/spl-token": "0.4.15",
+    "bs58": "4.0.1"
+  }
+}
