@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0b1010">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Funds · Senda Launchpad</title>
+<link rel="stylesheet" href="./funds.css">
+<script type="module" src="./funds.mjs"></script>
+</head>
+<body>
+<header class="appbar"><div class="frame top"><span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" width="23" height="23" fill="none"><path d="M4 9l14-4-4 14-2.2-6.8L4 9Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m12 12 6-7" stroke="currentColor" stroke-width="1.6"/></svg></span><strong>Senda Launchpad</strong><span class="pill paper"><i></i> Paper only</span></div></header>
+<main class="frame">
+ <div class="title"><span class="eyebrow">ARENA FUND SHARES</span><h1>Funds</h1><p>Track the original paper account and view published funds.</p></div>
+ <section class="account" aria-labelledby="account-title">
+  <div class="accounttop"><div class="mark" aria-hidden="true">FM</div><div><h2 id="account-title">Fund Meridian</h2><code>pa_27bme35r</code></div><span class="pill muted" id="account-badge">Public snapshot</span></div>
+  <div class="cash"><span>Available paper cash</span><strong id="cash">—</strong></div>
+  <div class="balances"><div><small>Account equity</small><b id="equity">—</b></div><div><small>In other funds</small><b id="allocation">—</b></div></div>
+  <p class="minor" id="account-date">Reading original Arena evidence…</p>
+  <div class="public-activity">
+   <div class="section-head"><h3>Recorded activity</h3><button class="secondary" id="public-refresh" type="button">Refresh</button></div>
+   <p class="minor" id="public-activity" role="status">Checking original Arena activity…</p>
+   <ul id="public-receipts" class="public-receipts"></ul>
+  </div>
+ </section>
+ <section class="connection" aria-label="Original account access">
+  <div class="connection-text"><i id="status-dot"></i><div><strong id="connection-title">Checking access</strong><p id="connection-note" role="status">Secure account review is not ready yet.</p></div></div>
+  <button id="access-toggle" class="secondary" type="button" aria-expanded="false" aria-controls="access-form" hidden>Connect</button>
+  <form id="access-form" autocomplete="off" hidden>
+   <label for="access-key">Arena paper access key</label><div class="access-entry"><input id="access-key" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="180" required><button class="primary" type="submit">Verify account</button></div>
+  </form>
+ </section>
+ <section class="catalog" id="positions" aria-labelledby="positions-title" hidden><div class="section-head"><h2 id="positions-title">Your paper fund shares</h2></div><div class="fund-list" id="holding-list"></div></section>
+ <section class="catalog" aria-labelledby="catalog-title">
+  <div class="section-head"><div><h2 id="catalog-title">Published funds</h2><p class="minor" id="catalog-date">Original Arena snapshots</p></div><a class="text-link" href="https://paper-arena.senda-ai.trade/funds" target="_blank" rel="noopener noreferrer">Source ↗</a></div>
+  <div class="terms-strip"><span><b>0.25%</b> entry</span><span><b>24h</b> lock</span><span><b>0.25%</b> exit</span><span><b>10%</b> of gains</span></div>
+  <div id="fund-list" class="fund-list"><p class="minor">Loading published funds…</p></div>
+ </section>
+ <p class="isolation">Separate from Senda Wallet and live trading. This panel does not create cash, place coin orders, or use a crypto wallet.</p>
+</main>
+<dialog id="fund-sheet" aria-labelledby="fund-title">
+ <div class="sheet-body">
+  <div class="sheet-handle" aria-hidden="true"></div>
+  <div class="sheet-header"><div><p class="eyebrow" id="sheet-kind">PAPER FUND SHARES</p><h2 id="fund-title">Fund</h2></div><button class="icon-button" id="sheet-close" type="button" aria-label="Close fund details">×</button></div>
+  <dl id="fund-terms" class="sheet-terms"></dl>
+  <p id="sheet-message" class="minor" role="status"></p>
+  <form id="review-form" autocomplete="off" hidden><label for="amount">Amount (paper USD)</label><div class="access-entry"><input id="amount" type="text" inputmode="decimal" maxlength="12" autocomplete="off" required><button id="review-button" class="primary" type="submit">Review</button></div></form>
+  <div id="confirm-zone" hidden>
+   <label class="lock" for="accept-lock"><input type="checkbox" id="accept-lock"> I accept the lock on these paper fund shares.</label>
+   <button id="confirm-button" class="primary wide" type="button" disabled>Subscribe with paper USD</button>
+  </div>
+  <button id="reconcile-button" class="secondary wide" type="button" hidden>Check recorded outcome</button>
+ </div>
+</dialog>
+</body>
+</html>
