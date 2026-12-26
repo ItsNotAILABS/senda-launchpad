@@ -1,0 +1,20 @@
+test_lost_after_effect (test_fixture_harness.Faults.test_lost_after_effect) ... ok
+test_lost_before_effect (test_fixture_harness.Faults.test_lost_before_effect) ... ok
+test_lost_before_provider (test_fixture_harness.Faults.test_lost_before_provider) ... ok
+test_missing_db_never_created (test_fixture_harness.Faults.test_missing_db_never_created) ... ok
+test_normal (test_fixture_harness.Faults.test_normal) ... ok
+test_old_db_restore_quarantines (test_fixture_harness.Faults.test_old_db_restore_quarantines) ... ok
+test_race_different_intents (test_fixture_harness.Faults.test_race_different_intents) ... ok
+test_race_same_intent (test_fixture_harness.Faults.test_race_same_intent) ... ok
+test_stop_after_witness (test_fixture_harness.Faults.test_stop_after_witness) ... ok
+test_stop_before_witness (test_fixture_harness.Faults.test_stop_before_witness) ... ok
+test_witness_write_failure_stays_pending (test_fixture_harness.Faults.test_witness_write_failure_stays_pending) ... ok
+test_process_death_after_effect_before_local_ack (test_fixture_harness.ProcessFaults.test_process_death_after_effect_before_local_ack) ... ok
+test_process_death_after_grant (test_fixture_harness.ProcessFaults.test_process_death_after_grant) ... ok
+test_separate_process_distinct_intents (test_fixture_harness.ProcessFaults.test_separate_process_distinct_intents) ... ok
+test_separate_process_same_intent (test_fixture_harness.ProcessFaults.test_separate_process_same_intent) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 7.769s
+
+OK
