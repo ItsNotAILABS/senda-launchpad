@@ -5,10 +5,10 @@ import { createApp } from "../src/server.mjs";
 
 const payer = "11111111111111111111111111111111";
 
-test("a devnet draft has no receipt and no freeze authority", () => {
+test("a mainnet draft has no receipt and no freeze authority", () => {
   const draft = draftLaunch({ name: "North", symbol: "north", decimals: 6, supply: 1000, payer });
   assert.equal(draft.beta, "v1");
-  assert.equal(draft.cluster, "devnet");
+  assert.equal(draft.cluster, "mainnet-beta");
   assert.equal(draft.freezeAuthority, null);
   assert.equal(draft.mintAuthority, payer);
   assert.equal(draft.receipt, null);
@@ -16,8 +16,8 @@ test("a devnet draft has no receipt and no freeze authority", () => {
   assert.equal(draft.messageSha256.length, 64);
 });
 
-test("mainnet and secrets are refused", () => {
-  assert.throws(() => draftLaunch({ name: "North", symbol: "NORTH", decimals: 6, supply: 1, payer, cluster: "mainnet-beta" }), /devnet/);
+test("devnet and secrets are refused", () => {
+  assert.throws(() => draftLaunch({ name: "North", symbol: "NORTH", decimals: 6, supply: 1, payer, cluster: "devnet" }), /mainnet/);
   assert.throws(() => draftLaunch({ name: "North", symbol: "NORTH", decimals: 6, supply: 1, payer, seed: "no" }), /secret/);
   assert.throws(() => draftLaunch({ name: "North", symbol: "NORTH", decimals: 6, supply: 1, payer, freezeAuthority: payer }), /freeze/);
 });
@@ -32,6 +32,7 @@ test("health answers beta v1", async () => {
     assert.equal(body.ok, true);
     assert.equal(body.service, "senda-launchpad");
     assert.equal(body.beta, "v1");
+    assert.equal(body.cluster, "mainnet-beta");
   } finally {
     await new Promise((resolve) => server.close(resolve));
   }

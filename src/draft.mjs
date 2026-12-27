@@ -22,8 +22,8 @@ export function draftLaunch(input = {}) {
   for (const key of ["secret", "seed", "privateKey", "mnemonic"]) {
     if (input[key]) throw new DraftError("launchpad does not accept a signing secret");
   }
-  if (String(input.cluster || "devnet") !== "devnet") {
-    throw new DraftError("beta v1 is Solana devnet only");
+  if (String(input.cluster || "mainnet-beta") !== "mainnet-beta") {
+    throw new DraftError("launchpad drafts Solana mainnet only");
   }
   const name = text(input.name, "name", 32);
   const symbol = text(input.symbol, "symbol", 10).toUpperCase();
@@ -43,7 +43,7 @@ export function draftLaunch(input = {}) {
 
   const terms = {
     beta: BETA,
-    cluster: "devnet",
+    cluster: "mainnet-beta",
     tokenProgram: TOKEN_PROGRAM,
     name,
     symbol,

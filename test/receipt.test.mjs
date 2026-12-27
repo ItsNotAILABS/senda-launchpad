@@ -21,7 +21,7 @@ function mintData({ supply, decimals, freeze = false }) {
 function account(data, extra = {}) {
   return {
     confirmed: true,
-    cluster: "devnet",
+    cluster: "mainnet-beta",
     owner: "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
     signature: "sig",
     slot: 10,

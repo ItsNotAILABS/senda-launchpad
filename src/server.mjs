@@ -1,7 +1,7 @@
 import { createServer } from "node:http";
 import { pathToFileURL } from "node:url";
 import { DraftError, draftLaunch } from "./draft.mjs";
-import { readDevnet, reconcile } from "./receipt.mjs";
+import { readMint, reconcile } from "./receipt.mjs";
 
 const page = `<!doctype html>
 <html lang="en">
@@ -19,7 +19,7 @@ const page = `<!doctype html>
   </style>
 </head>
 <body>
-  <p>Beta v1 · Solana devnet · the wallet signs</p>
+  <p>Beta v1 · Solana mainnet · the wallet signs</p>
   <h1>Senda Launchpad</h1>
   <p>This desk drafts mint terms. It does not hold a key, sign, or report a mint as complete.</p>
   <form id="draft">
@@ -37,7 +37,7 @@ const page = `<!doctype html>
       const body = Object.fromEntries(new FormData(event.target));
       body.decimals = Number(body.decimals);
       body.supply = Number(body.supply);
-      body.cluster = "devnet";
+      body.cluster = "mainnet-beta";
       const response = await fetch("/draft", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
       document.getElementById("out").textContent = JSON.stringify(await response.json(), null, 2);
     };
@@ -50,7 +50,7 @@ export function createApp() {
     const url = new URL(req.url || "/", "http://127.0.0.1");
     if (req.method === "GET" && url.pathname === "/health") {
       res.writeHead(200, { "content-type": "application/json" });
-      res.end(JSON.stringify({ ok: true, service: "senda-launchpad", beta: "v1", cluster: "devnet" }));
+      res.end(JSON.stringify({ ok: true, service: "senda-launchpad", beta: "v1", cluster: "mainnet-beta" }));
       return;
     }
     if (req.method === "GET" && url.pathname === "/") {
@@ -71,7 +71,7 @@ export function createApp() {
       }
       try {
         const draft = draftLaunch(body);
-        const account = await readDevnet(body.mint, body.signature);
+        const account = await readMint(body.mint, body.signature);
         const result = reconcile(draft, account);
         res.writeHead(200, { "content-type": "application/json" });
         res.end(JSON.stringify({ ok: true, ...result }));

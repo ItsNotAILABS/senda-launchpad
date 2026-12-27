@@ -42,8 +42,8 @@ export function reconcile(draft, account) {
   if (!account?.confirmed || account.err) {
     return { status: "pending", receipt: null, reason: "the mint is not finalized" };
   }
-  if (account.cluster !== "devnet" || account.owner !== TOKEN_PROGRAM) {
-    return { status: "rejected", receipt: null, reason: "beta v1 only accepts a devnet token mint" };
+  if (account.cluster !== "mainnet-beta" || account.owner !== TOKEN_PROGRAM) {
+    return { status: "rejected", receipt: null, reason: "only a mainnet token mint can complete" };
   }
   let mint;
   try {
@@ -77,15 +77,15 @@ export function reconcile(draft, account) {
   };
 }
 
-export async function readDevnet(mint, signature, fetchImpl = fetch) {
+export async function readMint(mint, signature, fetchImpl = fetch) {
   const call = async (method, params) => {
-    const response = await fetchImpl("https://api.devnet.solana.com", {
+    const response = await fetchImpl("https://api.mainnet-beta.solana.com", {
       method: "POST",
       headers: { "content-type": "application/json" },
       body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }),
     });
     const body = await response.json();
-    if (body.error) throw new Error(body.error.message || "devnet rpc failed");
+    if (body.error) throw new Error(body.error.message || "mainnet rpc failed");
     return body.result;
   };
   const status = await call("getSignatureStatuses", [[signature], { searchTransactionHistory: true }]);
@@ -94,7 +94,7 @@ export async function readDevnet(mint, signature, fetchImpl = fetch) {
   return {
     confirmed: row?.confirmationStatus === "finalized" && !row?.err,
     err: row?.err || null,
-    cluster: "devnet",
+    cluster: "mainnet-beta",
     owner: info?.value?.owner || "",
     signature,
     slot: row?.slot ?? null,
