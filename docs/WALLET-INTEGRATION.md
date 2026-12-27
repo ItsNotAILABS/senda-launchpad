@@ -13,7 +13,7 @@ Raydium pools, actual liquidity locks, repository-backed claims and $SENDA issua
 
 ## Existing source, preserved in place
 
-- [Senda Launch desk](https://github.com/ItsNotAILABS/Senda/blob/main/src/routes/launch.tsx) and [LaunchLab client](https://github.com/ItsNotAILABS/Senda/blob/main/src/lib/launch-market.ts). Source is present; a successful live launch was not verified for this standalone project.
+- Senda does not have `src/routes/launch.tsx` or `src/lib/launch-market.ts` on main. The trading desk's launch panel is `src/components/launch-desk.tsx`, and it does not mint. Do not treat those missing files as a running launcher.
 - [Repository-backed launch extraction source](https://github.com/ItsNotAILABS/Senda/pull/82). This archived proposal has a public repository write-proof path; durable authorization and revocation still need work.
 - [$SENDA issuance policy and offline rehearsal](https://github.com/ItsNotAILABS/Senda/pull/99). Offline tests are not evidence of a finalized mint.
 

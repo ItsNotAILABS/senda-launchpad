@@ -1,0 +1,10 @@
+{
+  "name": "senda-launchpad",
+  "private": true,
+  "type": "module",
+  "description": "Beta v1. Devnet launch drafts. The wallet signs. This service does not.",
+  "scripts": {
+    "dev": "node src/server.mjs",
+    "test": "node --test test/draft.test.mjs"
+  }
+}
