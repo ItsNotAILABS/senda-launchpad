@@ -13,6 +13,6 @@ The desk listens on `http://127.0.0.1:8090`. `GET /health` returns `{ "ok": true
 
 Pump.fun and Raydium LaunchLab show a market as soon as the buy lands, and the curve can keep a freeze or migration authority. This desk does not. A receipt stays pending until the finalized devnet mint has the owner's authority, no freeze authority, and the drafted supply and decimals. That is the difference. It is not a larger pool, and it does not move a market cap.
 
-Senda, the trading desk, stays at `C:\Users\Medin\Senda` and runs with `npm run dev` on port 8080. Launchpad does not import it.
+Senda, the trading desk, stays at `C:\Users\Medin\Senda` and runs with `npm run dev` on port 8080. Launchpad does not import it. Senda Wallet reviews the same draft with `{"op":"launch","draft":...}` and does not sign it. Cyber DEX stays the Ethereum quote rail. It is not this launcher.
 
 Raydium pools, liquidity locks, and $SENDA issuance are not in this beta. See `docs/WALLET-INTEGRATION.md`.
