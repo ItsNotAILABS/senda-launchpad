@@ -1,6 +1,7 @@
 import { createServer } from "node:http";
 import { pathToFileURL } from "node:url";
 import { DraftError, draftLaunch } from "./draft.mjs";
+import { readDevnet, reconcile } from "./receipt.mjs";
 
 const page = `<!doctype html>
 <html lang="en">
@@ -55,6 +56,30 @@ export function createApp() {
     if (req.method === "GET" && url.pathname === "/") {
       res.writeHead(200, { "content-type": "text/html; charset=utf-8" });
       res.end(page);
+      return;
+    }
+    if (req.method === "POST" && url.pathname === "/receipt") {
+      const chunks = [];
+      for await (const chunk of req) chunks.push(chunk);
+      let body = {};
+      try {
+        body = JSON.parse(Buffer.concat(chunks).toString("utf8") || "{}");
+      } catch {
+        res.writeHead(400, { "content-type": "application/json" });
+        res.end(JSON.stringify({ ok: false, error: "body must be JSON" }));
+        return;
+      }
+      try {
+        const draft = draftLaunch(body);
+        const account = await readDevnet(body.mint, body.signature);
+        const result = reconcile(draft, account);
+        res.writeHead(200, { "content-type": "application/json" });
+        res.end(JSON.stringify({ ok: true, ...result }));
+      } catch (error) {
+        const message = error instanceof DraftError ? error.message : "the mint is not finalized";
+        res.writeHead(200, { "content-type": "application/json" });
+        res.end(JSON.stringify({ ok: true, status: "pending", receipt: null, reason: message }));
+      }
       return;
     }
     if (req.method === "POST" && url.pathname === "/draft") {
