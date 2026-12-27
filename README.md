@@ -39,3 +39,19 @@ Relevant interfaces are the official Solana [getTransaction](https://solana.com/
 Add trusted read/submit clients, authenticate creator and bind the repo key/terms if offering repository assets, implement durable journaling and release-safe verification. Exercise refusal, timeout/retry/recovery and an explicitly approved funded Devnet round trip with a dedicated test payer. Add independently reviewed browser/mobile transaction rendering before wiring the Wallet panel.
 
 Live issuance, metadata registration, repository/Kiln authorization, custody and vesting, liquidity/LaunchLab, and the proposed **$SENDA** policy are separate work. No project token rights or fundraising terms are implied by minting a token. Prior work lives in [Senda’s archived Ventures extraction](https://github.com/ItsNotAILABS/Senda/pull/82) and [proposed $SENDA policy](https://github.com/ItsNotAILABS/Senda/pull/99); do not merge those onto the trading app by importing this repository.
+
+## $SENDA fixed-issuance operator (separate from the generic launchpad pilot)
+
+Imported the original proposed policy and immutable vesting program from
+Senda's dedicated review branch, without changing the trading application.
+See [tokenomics](docs/SENDA_TOKENOMICS.md) and
+[operator workflow](chain/treasury/README.md). This is a proposed fixed
+100,000,000 SENDA supply (6 decimals), deposited into vesting custody at
+issuance, with 10 million initially eligible and 90 million time-locked.
+Eligibility is not circulating supply.
+
+The separate operator now enforces exact-blockhash simulation, a payer
+lamport debit ceiling, external wallet signatures, a durable submission journal,
+and strict finalized transaction reconciliation. The generic pilot remains
+read-only; the new submission path is explicitly Devnet only. See
+[release gates](docs/SENDA-OPERATOR-ADVANCE.md).

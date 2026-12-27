@@ -1,3 +1,10 @@
 node_modules/
 .env
 .env.*
+
+chain/treasury/target/
+*.keypair.json
+*.b64
+*-journal.json
+*-review.json
+manifest.local.json
