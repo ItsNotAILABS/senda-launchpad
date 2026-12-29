@@ -79,7 +79,8 @@ export function reconcile(draft, account) {
 
 export async function readMint(mint, signature, fetchImpl = fetch) {
   const call = async (method, params) => {
-    const response = await fetchImpl("https://api.mainnet-beta.solana.com", {
+    const rpcUrl = (process.env.SENDA_SOLANA_RPC_URL || "").trim() || "https://api.mainnet-beta.solana.com";
+    const response = await fetchImpl(rpcUrl, {
       method: "POST",
       headers: { "content-type": "application/json" },
       body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }),
