@@ -140,6 +140,34 @@
       "visibility": "public",
       "defaultBranch": "main",
       "role": "Earlier public copy of the Senda desk with Liquify, last updated November 3, 2026."
+    },
+    {
+      "name": "ItsNotAILABS/ferry-qa",
+      "url": "https://github.com/ItsNotAILABS/ferry-qa",
+      "visibility": "private",
+      "defaultBranch": "main",
+      "role": "QA records for Ferry by Senda: bug report, screenshots, and evidence."
+    },
+    {
+      "name": "FreddyCreates/coffer",
+      "url": "https://github.com/FreddyCreates/coffer",
+      "visibility": "public",
+      "defaultBranch": "main",
+      "role": "Coffer: wallets, vaults, and payments API, live at coffer.pocketnova.app."
+    },
+    {
+      "name": "FreddyCreates/coffer-v2",
+      "url": "https://github.com/FreddyCreates/coffer-v2",
+      "visibility": "private",
+      "defaultBranch": "main",
+      "role": "Private Coffer V2 source: wallet and vault security, and exchange integration."
+    },
+    {
+      "name": "FreddyCreates/serviceonsolana",
+      "url": "https://github.com/FreddyCreates/serviceonsolana",
+      "visibility": "public",
+      "defaultBranch": "main",
+      "role": "Services on Solana runtime, including Coffer wallet and deploy-signer work."
     }
   ],
   "addresses": {
@@ -285,6 +313,54 @@
     "Senda Wallet admits wallet messages and confirms payments; the Senda desk calls it, and the launchpad drafts are reviewed by it.",
     "The AIFX API gives Senda read-only advisory quotes, risk math, and agent governance.",
     "Senda V2 is the development line of the Senda app.",
-    "Every repo reads Solana through SENDA_SOLANA_RPC_URL on mainnet-beta."
-  ]
+    "Every repo reads Solana through SENDA_SOLANA_RPC_URL on mainnet-beta.",
+    "The Agent Desk (Senda Agent Kit) is the agent trading terminal; Senda main is the full app for everything beyond trading. Both run on the shared Agent Kit engine.",
+    "Ferry provides cross-chain routing for Senda apps and agents; its QA records are in ItsNotAILABS/ferry-qa.",
+    "Coffer provides wallets, vaults, and payments, and a Coffer integration into the Agent Desk is planned."
+  ],
+  "products": [
+    {
+      "name": "Senda main app",
+      "urls": [
+        "https://senda.pocketnova.app",
+        "https://senda-ai.xyz",
+        "https://senda-ai.trade"
+      ],
+      "preview": "https://senda-next.vercel.app",
+      "repository": "ItsNotAILABS/Senda",
+      "role": "The full Senda app: send, pay, checkout, cards, vaults, bridge, portfolio, trading, and the Agents tab."
+    },
+    {
+      "name": "Senda V2",
+      "preview": "https://senda-v2.vercel.app",
+      "repository": "FreddyCreates/senda-v2",
+      "role": "Next version of the Senda app. Preview built from the consolidated release branch (PR #3, open, not merged)."
+    },
+    {
+      "name": "Senda Agent Kit and Agent Desk",
+      "url": "https://senda-agent-desk.vercel.app",
+      "repository": "ItsNotAILABS/senda-agent-kit",
+      "role": "The Agent Kit is the engine behind Senda's agents. The Agent Desk is the agent trading terminal: markets, charts, research, alerts, trade and swap, and day-trading tools. Planned to become the face of Senda's agent chat."
+    },
+    {
+      "name": "Ferry by Senda",
+      "url": "https://ferry.senda-ai.xyz",
+      "qaRepository": "ItsNotAILABS/ferry-qa",
+      "role": "Cross-chain routing for apps and agents."
+    },
+    {
+      "name": "Coffer",
+      "url": "https://coffer.pocketnova.app",
+      "repositories": [
+        "FreddyCreates/coffer",
+        "FreddyCreates/coffer-v2",
+        "FreddyCreates/serviceonsolana"
+      ],
+      "role": "Wallets, vaults, and payments API, with a program launch engine in review. A Coffer integration into the Agent Desk is planned."
+    }
+  ],
+  "rules": {
+    "noApiKeysRequired": "Senda features work without API keys, as the live Senda sites do. API keys are optional production upgrades and must never be required for a feature to work.",
+    "mainnetOnly": "Senda targets Solana mainnet-beta. Devnet code lives in the /devnet lab. Mainnet program deploys need the owner's approval of the SOL cost."
+  }
 }

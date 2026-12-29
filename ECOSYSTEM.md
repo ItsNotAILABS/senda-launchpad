@@ -76,3 +76,27 @@ On X: [@senda_ai](https://x.com/senda_ai) and [@ItsnotAILabs](https://x.com/Itsn
 | `SENDA_AGENTS_URL` | `https://senda-next.vercel.app/agents` | Senda Agents interface on the new Vercel build. |
 
 A template with these names is in [`senda.ecosystem.env.example`](./senda.ecosystem.env.example). Never commit real tokens.
+
+## Current products and status (December 29, 2026, update)
+
+This section records the Senda and Coffer product map as of December 29, 2026. Work listed as "in review" is on an open pull request and is not merged or deployed to the live sites.
+
+| Product | Where | Role and status |
+| --- | --- | --- |
+| Senda main app | [senda.pocketnova.app](https://senda.pocketnova.app), [senda-ai.xyz](https://senda-ai.xyz), [senda-ai.trade](https://senda-ai.trade) | The full Senda app: send, pay, checkout, cards, vaults, bridge, portfolio, trading, and the Agents tab. |
+| Senda preview | [senda-next.vercel.app](https://senda-next.vercel.app) | Preview of the Senda main app with the December 29 fixes (ItsNotAILABS/Senda PR #122, open). |
+| Senda V2 | [senda-v2.vercel.app](https://senda-v2.vercel.app) | Preview of the next version of the Senda app, built from the consolidated release branch (FreddyCreates/senda-v2 PR #3, open). |
+| Senda Agent Kit and Agent Desk | [senda-agent-desk.vercel.app](https://senda-agent-desk.vercel.app) | The Agent Kit is the engine behind Senda's agents. The Agent Desk is its showcase app and the agent trading terminal: markets, charts, research, alerts, trade and swap, and day-trading tools. It is planned to become the face of Senda's agent chat. Full-universe and Desk work is in ItsNotAILABS/senda-agent-kit PR #3 (open). |
+| Ferry by Senda | [ferry.senda-ai.xyz](https://ferry.senda-ai.xyz) | Cross-chain routing for apps and agents. QA records: [ItsNotAILABS/ferry-qa](https://github.com/ItsNotAILABS/ferry-qa) (private). |
+| Coffer | [coffer.pocketnova.app](https://coffer.pocketnova.app) | Wallets, vaults, and payments API, with a program launch engine in review. A Coffer integration into the Agent Desk is planned. |
+
+### How Senda main and the Agent Desk fit together
+
+- Senda main is the full app for everything beyond trading: send, pay, checkout, cards, vaults, bridge, and portfolio.
+- The Agent Desk is the agent trading terminal: markets, charts, research, alerts, trade and swap, and day-trading tools. It keeps its research and trading features and is planned to become the face of Senda's agent chat.
+- Both are meant to run on one shared engine, the Senda Agent Kit, so agent trades and policies are consistent across them.
+
+### Product rules
+
+- **No API keys required.** Senda features work without API keys, as the live Senda sites do. API keys are optional production upgrades (for example higher rate limits) and must never be a requirement for a feature to work.
+- **Mainnet only.** Senda targets Solana mainnet-beta. Devnet code lives in the `/devnet` lab, separate from the mainnet app. Mainnet program deploys need the owner's approval of the SOL cost.
